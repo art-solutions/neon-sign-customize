@@ -67,6 +67,22 @@
 .nsc-button {
   color: white !important;
   background-color: var(--primary-text-color) !important;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(255, 84, 0, 0.2);
+}
+
+.nsc-button:hover {
+  background-color: #e64d00 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 84, 0, 0.3);
+}
+
+.nsc-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(255, 84, 0, 0.2);
 }
 
 .nsc-main {
@@ -257,6 +273,9 @@
 
 .nsc-side {
   background-color: white;
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 10;
 }
 
 #nsc-side-choose {
@@ -272,14 +291,39 @@
 #nsc-side-choose .nsc-top {
   font-size: 1rem;
   text-align: center;
+  padding: 1rem 1.5rem;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 #nsc-side-choose .nsc-middle {
   background-clip: content-box;
-  padding-right: 15px;
-  padding-left: 15px;
-  /* height: calc(100vh - 180px); */
-  overflow-x: auto;
+  padding: 20px 15px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f1f1f1;
+}
+
+#nsc-side-choose .nsc-middle::-webkit-scrollbar {
+  width: 8px;
+}
+
+#nsc-side-choose .nsc-middle::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+#nsc-side-choose .nsc-middle::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+#nsc-side-choose .nsc-middle::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
 }
 
 .nsc-middle .row {
@@ -289,10 +333,12 @@
 
 #nsc-side-choose .nsc-bottom {
   width: 100%;
-  padding: 5px;
+  padding: 15px;
   text-align: center;
-  border-top: solid 1px #eee;
-  /* padding-bottom: 20px; */
+  border-top: solid 2px #eee;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
 }
 
 #nsc-side-choose a {
@@ -309,43 +355,80 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  overflow: auto;
+  height: 100vh;
+  overflow: hidden;
 }
 
 #nsc-side-result #result-middle {
   background-clip: content-box;
-  /* overflow-x: auto; */
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 20px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f1f1f1;
+}
+
+#nsc-side-result #result-middle::-webkit-scrollbar {
+  width: 8px;
+}
+
+#nsc-side-result #result-middle::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+#nsc-side-result #result-middle::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+#nsc-side-result #result-middle::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
 }
 
 #nsc-side-result #result-bottom {
   width: 100%;
-  /* padding: 5px; */
+  padding: 15px;
   text-align: center;
-  /* padding-bottom: 20px; */
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-top: solid 2px #eee;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .nsc-box {
   font-size: 1.2rem;
   cursor: pointer;
-  border: solid 1px #3e3e3e;
+  border: solid 2px #ddd;
   color: #3e3e3e;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  padding: 12px;
+  background-color: #ffffff;
 }
 
-/* .nsc-box:hover {
-  border: solid rgb(255, 84, 0);
-  color: rgb(255, 84, 0);
-} */
+.nsc-box:hover {
+  border-color: #ffb899;
+  background-color: #fffaf8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 84, 0, 0.1);
+}
 
 .nsc-selected {
-  /* font-weight: 500; */
-  border: solid 1.5px rgb(255, 84, 0) !important;
+  font-weight: 600;
+  border: solid 2px rgb(255, 84, 0) !important;
   color: rgb(255, 84, 0) !important;
-  border: solid 1px;
+  background-color: #fff3f0 !important;
+  box-shadow: 0 4px 12px rgba(255, 84, 0, 0.2);
 }
 
 .label-selected {
-  font-weight: 500;
+  font-weight: 600;
   color: rgb(255, 84, 0);
+  transition: all 0.2s ease;
 }
 
 .cursor-pointer {
@@ -356,22 +439,50 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   overflow-y: hidden;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+#nsc-nav-tab::-webkit-scrollbar {
+  height: 6px;
+}
+
+#nsc-nav-tab::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+#nsc-nav-tab::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+#nsc-nav-tab::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
 }
 
 .nav-tabs .nsc-nav-link:hover {
-  background-color: white;
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  transition: all 0.2s ease;
 }
 
 .nsc-nav-link {
   font-size: 0.9rem;
   margin: 2px;
-  padding: 4px 6px;
+  padding: 8px 10px;
   width: 110px;
+  text-align: center;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 #nsc-nav-tab .nsc-nav-link.active {
-  background-color: #f1f1f1 !important;
-  color: #333;
+  background-color: #fff3f0 !important;
+  color: var(--primary-text-color);
+  border-color: var(--primary-text-color);
+  font-weight: 600;
 }
 
 .nsc-mobile {
@@ -391,30 +502,55 @@
   color: white;
   background-color: var(--primary-text-color);
   margin-left: 1px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nsc-mobile-control-button:hover {
-  color: black;
+  background-color: #e64d00;
+  color: white;
+  transform: scale(1.02);
 }
 
 .nsc-mobile-control-toggle {
   border-right: solid 1px #eee;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nsc-mobile-control-toggle:hover {
   color: #ff5400;
+  background-color: #fff3f0;
 }
 
 @media (max-width: 900px) {
   #nsc-side-choose {
     height: auto;
+    min-height: 50vh;
   }
 
   #nsc-side-result {
     height: auto;
+    min-height: 50vh;
   }
 
   .carousel .nsc-backboard {
     margin: 50px 0;
+  }
+
+  .nsc-side {
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  #nsc-side-choose .nsc-middle {
+    max-height: 60vh;
+  }
+
+  #nsc-side-result #result-middle {
+    max-height: 60vh;
   }
 }
